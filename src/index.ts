@@ -6,7 +6,7 @@ import { subjectsRoutes } from "./presentation/routes/subjects.routes.js";
 import { progressRoutes } from "./presentation/routes/progress.routes.js";
 import { studentRoutes } from "./presentation/routes/student.routes.ts";
 import { courseRoutes } from "./presentation/routes/course.routes.ts";
-import { loginRoutes } from "./presentation/routes/login.routes.ts";
+import { authRoutes } from "./presentation/routes/auth.routes.ts";
 import { userRoutes } from "./presentation/routes/user.routes.ts";
 
 export const app = Fastify({ logger: true });
@@ -21,13 +21,13 @@ await app.register(subjectsRoutes, { prefix: "/subjects" });
 // registra as rotas do acompanhamento do progresso
 await app.register(progressRoutes, { prefix: "/progress" });
 
-await app.register(studentRoutes, { prefix: "/student" });
+await app.register(studentRoutes, { prefix: "/students" });
 
-await app.register(courseRoutes, { prefix: "/course" });
+await app.register(courseRoutes, { prefix: "/courses" });
 
-await app.register(loginRoutes, { prefix: "/login" });
+await app.register(authRoutes, { prefix: "/auth" });
 
-await app.register(userRoutes, { prefix: "/user" });
+await app.register(userRoutes, { prefix: "/users" });
 // encapsulamento da inicialização pra não ligar o servidor em ambiente de teste
 export const start = async () => {
   try {
